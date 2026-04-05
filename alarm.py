@@ -1,6 +1,7 @@
 import pyttsx3
 import datetime
 import os 
+import time
 
 engine = pyttsx3.init("sapi5")
 voices = engine.getProperty("voices")
@@ -11,28 +12,28 @@ def speak(audio):
     engine.say(audio)
     engine.runAndWait()
 
-extractedtime = open("Alarmtext.txt","rt")
-time = extractedtime.read()
-Time = str(time)
-extractedtime.close()
+with open("Alarmtext.txt","r") as extractedtime:
+    alarm_text = extractedtime.read().strip()
 
-deletetime = open("Alarmtext.txt","r+")
-deletetime.truncate(0)
-deletetime.close()
+with open("Alarmtext.txt","w") as deletetime:
+    deletetime.truncate(0)
 
-def ring(time):
-    timeset = str(time)
-    timenow = timeset.replace("jarvis","")
+if not alarm_text:
+    print("No alarm time found in Alarmtext.txt")
+    exit()
+
+def ring(alarm_text):
+    timenow = alarm_text.replace("hello","")
     timenow = timenow.replace("set an alarm","")
     timenow = timenow.replace(" and ",":")
-    Alarmtime = str(timenow)
+    Alarmtime = timenow.strip()
     print(Alarmtime)
     while True:
         currenttime = datetime.datetime.now().strftime("%H:%M:%S")
         if currenttime == Alarmtime:
-            speak("Alarm ringing,sir")
-            os.startfile("0.mp3") #You can choose any music or ringtone 
-        elif currenttime + "00:00:30" == Alarmtime:
-            exit()
+            speak("Alarm ringing, sir")
+            os.startfile("0.mp3")
+            break
+        time.sleep(1)
 
-ring(time)
+ring(alarm_text)

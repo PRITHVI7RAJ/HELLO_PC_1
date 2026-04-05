@@ -1,11 +1,7 @@
-from fnmatch import translate
-from time import sleep
 from googletrans import Translator
-import googletrans #pip install googletrans
 from gtts import gTTS
-import googletrans
 import pyttsx3
-import speech_recognition 
+import speech_recognition
 import os
 from playsound import playsound
 import time
@@ -13,7 +9,7 @@ import time
 engine = pyttsx3.init("sapi5")
 voices = engine.getProperty("voices")
 engine.setProperty("voice", voices[0].id)
-rate = engine.setProperty("rate",170)
+engine.setProperty("rate", 170)
 
 def speak(audio):
     engine.say(audio)
@@ -25,31 +21,34 @@ def takeCommand():
         print("Listening.....")
         r.pause_threshold = 1
         r.energy_threshold = 300
-        audio = r.listen(source,0,4)
+        audio = r.listen(source, 0, 4)
 
     try:
         print("Understanding..")
-        query  = r.recognize_google(audio,language='en-in')
+        query = r.recognize_google(audio, language='en-in')
         print(f"You Said: {query}\n")
-    except Exception as e:
+        return query
+    except Exception:
         print("Say that again")
-        return "None"
-    return query
+        return ""
 
 def translategl(query):
-    speak("SURE SIR")
-    print(googletrans.LANGUAGES)
+    speak("Sure sir")
     translator = Translator()
     speak("Choose the language in which you want to translate")
-    b = input("To_Lang :- ")   
-    text_to_translate = translator.translate(query,src = "auto",dest= b,)
-    text = text_to_translate.text
-    try : 
-        speakgl = gTTS(text=text, lang=b, slow= False)
+    dest_lang = input("To_Lang :- ").strip()
+
+    try:
+        text_to_translate = translator.translate(query, src="auto", dest=dest_lang)
+        text = text_to_translate.text
+        print(f"Translated text: {text}")
+
+        speakgl = gTTS(text=text, lang=dest_lang, slow=False)
         speakgl.save("voice.mp3")
         playsound("voice.mp3")
-        
+
         time.sleep(5)
         os.remove("voice.mp3")
-    except:
-        print("Unable to translate")
+    except Exception as e:
+        print(f"Unable to translate: {e}")
+        speak("Unable to translate")

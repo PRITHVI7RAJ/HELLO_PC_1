@@ -5,7 +5,7 @@ import random
 engine = pyttsx3.init('sapi5')
 voices = engine.getProperty('voices')
 engine.setProperty('voice', voices[0].id)
-engine.setProperty("rate", 170)
+engine.setProperty('rate', 170)
 
 def speak(audio):
     engine.say(audio)
@@ -17,67 +17,55 @@ def takeCommand():
         print("Listening.....")
         r.pause_threshold = 1
         r.energy_threshold = 300
-        audio = r.listen(source,0,4)
+        audio = r.listen(source, 0, 4)
 
     try:
         print("Recognizing..")
-        query = r.recognize_google(audio , language= 'en-in')
+        query = r.recognize_google(audio, language='en-in')
         print(f"You Said : {query}\n")
-    except Exception as e:
+        return query
+    except Exception:
         print("Say that again")
-        return "None"
-    return query
+        return ""
 
 def game_play():
-    speak("Lets Play ROCK PAPER SCISSORS !!")
-    print("LETS PLAYYYYYYYYYYYYYY")
-    i = 0
-    Me_score = 0
-    Com_score = 0
-    while(i<5):
-        choose = ("rock","paper","scissors") #Tuple
-        com_choose = random.choice(choose)
-        query = takeCommand().lower()
-        if (query == "rock"):
-            if (com_choose == "rock"):
-                speak("ROCK")
-                print(f"Score:- ME :- {Me_score} : COM :- {Com_score}")
-            elif (com_choose == "paper"):
-                speak("paper")
-                Com_score += 1
-                print(f"Score:- ME :- {Me_score} : COM :- {Com_score}")
-            else:
-                speak("Scissors")
-                Me_score += 1
-                print(f"Score:- ME :- {Me_score} : COM :- {Com_score}")
+    speak("Let's play Rock Paper Scissors!")
+    print("LET'S PLAY!")
 
-        elif (query == "paper" ):
-            if (com_choose == "rock"):
-                speak("ROCK")
-                Me_score += 1
-                print(f"Score:- ME :- {Me_score+1} : COM :- {Com_score}")
+    me_score = 0
+    com_score = 0
+    choices = ("rock", "paper", "scissors")
+    rounds = 0
 
-            elif (com_choose == "paper"):
-                speak("paper")
-                print(f"Score:- ME :- {Me_score} : COM :- {Com_score}")
-            else:
-                speak("Scissors")
-                Com_score += 1
-                print(f"Score:- ME :- {Me_score} : COM :- {Com_score}")
+    while rounds < 5:
+        com_choose = random.choice(choices)
+        query = takeCommand().lower().strip()
 
-        elif (query == "scissors" or query == "scissor"):
-            if (com_choose == "rock"):
-                speak("ROCK")
-                Com_score += 1
-                print(f"Score:- ME :- {Me_score} : COM :- {Com_score}")
-            elif (com_choose == "paper"):
-                speak("paper")
-                Me_score += 1
-                print(f"Score:- ME :- {Me_score} : COM :- {Com_score}")
-            else:
-                speak("Scissors")
-                print(f"Score:- ME :- {Me_score} : COM :- {Com_score}")
-        i += 1
-    
-    print(f"FINAL SCORE :- ME :- {Me_score} : COM :- {Com_score}")
+        if query not in choices:
+            speak("Please say rock, paper, or scissors.")
+            continue
+
+        print(f"Computer chose: {com_choose}")
+
+        if query == com_choose:
+            speak("It's a tie.")
+        elif (query == "rock" and com_choose == "scissors") or \
+             (query == "paper" and com_choose == "rock") or \
+             (query == "scissors" and com_choose == "paper"):
+            speak("You win this round.")
+            me_score += 1
+        else:
+            speak("Computer wins this round.")
+            com_score += 1
+
+        print(f"Score:- ME :- {me_score} : COM :- {com_score}")
+        rounds += 1
+
+    print(f"FINAL SCORE :- ME :- {me_score} : COM :- {com_score}")
+    if me_score > com_score:
+        speak("You won the game! Well done.")
+    elif me_score < com_score:
+        speak("I won the game!")
+    else:
+        speak("The game is a tie.")
     

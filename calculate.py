@@ -1,11 +1,10 @@
 import wolframalpha
 import pyttsx3
-import speech_recognition
 
 engine = pyttsx3.init("sapi5")
 voices = engine.getProperty("voices")
 engine.setProperty("voice", voices[0].id)
-rate = engine.setProperty("rate",170)
+engine.setProperty("rate", 170)
 
 def speak(audio):
     engine.say(audio)
@@ -19,8 +18,8 @@ def WolfRamAlpha(query):
     try:
         answer = next(requested.results).text
         return answer
-    except:
-        speak("The value is not answerable")
+    except Exception:
+        return "The value is not answerable"
 
 def Calc(query):
     Term = str(query)
@@ -30,11 +29,6 @@ def Calc(query):
     Term = Term.replace("minus","-")
     Term = Term.replace("divide","/")
 
-    Final = str(Term)
-    try:
-        result = WolfRamAlpha(Final)
-        print(f"{result}")
-        speak(result)
-
-    except:
-        speak("The value is not answerable")
+    result = WolfRamAlpha(Term)
+    print(result)
+    speak(result)

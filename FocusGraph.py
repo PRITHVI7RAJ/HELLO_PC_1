@@ -1,22 +1,31 @@
 import matplotlib.pyplot as pt
 
 def focus_graph():
-    file = open("focus.txt","r")
-    content = file.read()
-    file.close()
+    try:
+        with open("focus.txt", "r") as file:
+            raw = file.read().strip()
 
-    content = content.split(",")
-    x1 = []
-    for i in range(0,len(content)):
-        content[i] = float(content[i])
-        x1.append(i)
+        if not raw:
+            print("No focus data found in focus.txt")
+            return
 
-    print(content)
-    y1 = content
+        content = [float(value) for value in raw.split(",") if value.strip()]
+        if not content:
+            print("No numeric focus values found in focus.txt")
+            return
 
-    pt.plot(x1,y1,color = "red",marker = "o")
-    pt.title("YOUR FOCUSED TIME",fontsize = 16)
-    pt.xlabel("Times",fontsize = 14)
-    pt.ylabel("Focus Time", fontsize = 14)
-    pt.grid()
-    pt.show()
+        x1 = list(range(len(content)))
+        print(content)
+
+        pt.plot(x1, content, color="red", marker="o")
+        pt.title("YOUR FOCUSED TIME", fontsize=16)
+        pt.xlabel("Times", fontsize=14)
+        pt.ylabel("Focus Time", fontsize=14)
+        pt.grid()
+        pt.show()
+    except FileNotFoundError:
+        print("focus.txt not found")
+    except ValueError as e:
+        print("Invalid focus data:", e)
+    except Exception as e:
+        print("Error:", e)

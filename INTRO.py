@@ -1,19 +1,18 @@
-from tkinter import * #pip install tkinter
-from PIL import Image,ImageTk,ImageSequence #pip install Pillow
+from tkinter import *
+from PIL import Image, ImageTk, ImageSequence
 import time
-import winsound   # ✅ built-in (no install needed)
-
-root = Tk()
-root.geometry("1500x800")
+import winsound
 
 def play_gif():
+    root = Tk()   # ✅ MOVE inside function
+    root.geometry("1500x800")
     root.lift()
-    root.attributes("-topmost",True)
-    global img
+    root.attributes("-topmost", True)
+
     img = Image.open("aiii.gif")
     lbl = Label(root)
-    lbl.place(x=0,y=0)
-    # 🔊 Play sound (optional)
+    lbl.place(x=0, y=0)
+
     try:
         winsound.PlaySound("ai_music.wav", winsound.SND_ASYNC)
     except:
@@ -27,6 +26,3 @@ def play_gif():
         time.sleep(0.05)
 
     root.destroy()
-
-play_gif()
-root.mainloop()
